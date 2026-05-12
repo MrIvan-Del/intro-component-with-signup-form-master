@@ -99,7 +99,7 @@ input {
     background-color: var(--white);
     border: 0.125rem solid var(--grayish-blue);
     border-radius: 0.375rem;
-    transition: 
+    transition:
         border-color var(--transition-fast),
         box-shadow var(--transition-fast);
 }
@@ -114,8 +114,7 @@ input:focus-visible {
 }
 
 .container {
-    display: grid;
-    width: min(100%, - (var(--page-padding-inline) * 2), var(--container-max-width));
+    width: min(100% - (var(--page-padding-inline) * 2), var(--container-max-width));
     margin-inline: auto;
     padding-block: var(--page-padding-block);
 
@@ -175,16 +174,16 @@ input:focus-visible {
 .input-group {
     position: relative;
     margin-block-end: 1rem;
+}
 
-    .error input {
-        color: var(--red);
-        border: 0.125rem solid var(--red);
-    }
+.input-group.error input {
+    color: var(--red);
+    border: 0.125rem solid var(--red);
+}
 
-    .error .error-icon,
-    .error .error-message {
-        display: block;
-    }
+.input-group.error .error-icon,
+.input-group.error .error-message {
+    display: block;
 }
 
 .error-icon {
@@ -203,11 +202,6 @@ input:focus-visible {
     margin-block-start: 0.375rem;
     text-align: end;
     display: none;
-}
-
-.error .error-icon,
-.error .error-message {
-    display: block;
 }
 
 .terms {
@@ -265,7 +259,10 @@ input:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
